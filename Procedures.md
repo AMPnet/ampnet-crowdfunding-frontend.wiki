@@ -47,3 +47,31 @@ Version numbers looks like this:
 * raise `breaking` version number part when newly added code will cause one or more breaking changes.
 * raise `feature` version number part when newly added code introduces one or more new features to the application, and will not cause any breaking changes.
 * raise `fix` version number part when newly added code will fix one or more bugs, will not introduce any new features, and will not cause any breaking changes.
+
+## GitHub Actions
+
+### Pull request
+
+After making a pull request or modifying code of any existing pull request, the action must:
+
+* run linter,
+* run tests.
+
+### Push to `master` branch
+
+After pushing to `master` branch, the action must:
+
+* run linter,
+* run tests,
+* build Docker image with `alpha` tag,
+* push Docker image to Docker Hub.
+
+### Push to `release` branch
+
+After pushing to `release` branch, the action must:
+
+* run linter,
+* run tests,
+* build Docker image with current version (e.g. `1.3.0`) and `latest` tags,
+* push Docker images to Docker Hub,
+* merge master branch to feature branch.
